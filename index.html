@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrinho 2026 — Agro Forte, Futuro Sustentável</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-escuro: #1a3d1f;
+      --verde-medio: #2e6b35;
+      --verde-claro: #4a9455;
+      --verde-folha: #6db86a;
+      --terra-escura: #5c3d1e;
+      --terra-media: #8b5e2e;
+      --terra-clara: #c4874a;
+      --palha: #e8d5a3;
+      --creme: #f5edd8;
+      --branco: #fdfaf4;
+      --texto: #1e2a1e;
+      --texto-claro: #3d4f3d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--branco);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      height: 68px;
+      background: rgba(26, 61, 31, 0.97);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 24px rgba(0,0,0,.25);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--palha);
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--verde-folha); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--palha);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color .25s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--verde-folha);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .nav-links a:hover { color: var(--verde-folha); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--palha); transition: .3s; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(107,184,106,.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(196,135,74,.15) 0%, transparent 55%),
+        linear-gradient(160deg, var(--verde-escuro) 0%, #254d29 45%, #1a3d1f 100%);
+      display: flex;
+      align-items: center;
+      padding: 100px 4vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      border: 80px solid rgba(107,184,106,.08);
+    }
+
+    #home::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 60px solid rgba(196,135,74,.1);
+    }
+
+    .hero-content {
+      max-width: 740px;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(107,184,106,.2);
+      border: 1px solid var(--verde-folha);
+      color: var(--verde-folha);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--creme);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--verde-folha);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--palha);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+      font-weight: 400;
+      opacity: .9;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde-folha));
+      color: var(--branco);
+      padding: .9rem 2.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .04em;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 6px 28px rgba(74,148,85,.4);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(74,148,85,.55);
+    }
+
+    .hero-secondary-btn {
+      display: inline-block;
+      margin-left: 1rem;
+      color: var(--palha);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border-bottom: 2px solid rgba(232,213,163,.4);
+      padding-bottom: 2px;
+      transition: border-color .25s, color .25s;
+    }
+
+    .hero-secondary-btn:hover {
+      color: var(--verde-folha);
+      border-color: var(--verde-folha);
+    }
+
+    /* floating leaf badges */
+    .hero-stat-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--verde-folha);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      font-size: .75rem;
+      color: var(--palha);
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .8;
+    }
+
+    /* ── SEÇÕES GERAIS ── */
+    section { scroll-margin-top: 68px; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--verde-escuro);
+      line-height: 1.15;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--terra-media);
+    }
+
+    .section-divider {
+      width: 56px; height: 4px;
+      background: linear-gradient(90deg, var(--verde-claro), var(--terra-clara));
+      border-radius: 2px;
+      margin: 1rem auto 0;
+    }
+
+    /* ── SOBRE ── */
+    #sobre {
+      padding: 100px 4vw;
+      background: var(--creme);
+      position: relative;
+    }
+
+    #sobre::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--verde-claro), var(--verde-folha), var(--terra-clara));
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .sobre-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--texto-claro);
+      margin-bottom: 1.2rem;
+    }
+
+    .sobre-text p strong {
+      color: var(--verde-escuro);
+    }
+
+    .sobre-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .sobre-card {
+      background: var(--branco);
+      border: 1px solid rgba(74,148,85,.15);
+      border-radius: 14px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .sobre-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(74,148,85,.12);
+    }
+
+    .sobre-card:nth-child(2) { margin-top: 1.5rem; }
+    .sobre-card:nth-child(4) { margin-top: -1.5rem; }
+
+    .sobre-card .icon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: .7rem;
+    }
+
+    .sobre-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--verde-escuro);
+      margin-bottom: .4rem;
+    }
+
+    .sobre-card p {
+      font-size: .82rem;
+      color: var(--texto-claro);
+      line-height: 1.5;
+    }
+
+    /* ── OBJETIVOS ── */
+    #objetivos {
+      padding: 100px 4vw;
+      background: var(--branco);
+    }
+
+    .objetivos-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .objetivos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .obj-card {
+      background: var(--creme);
+      border-radius: 16px;
+      padding: 2rem 1.6rem;
+      border-left: 5px solid var(--verde-claro);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+
+    .obj-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: rgba(74,148,85,.07);
+      transition: transform .4s;
+    }
+
+    .obj-card:hover { transform: translateY(-5px); box-shadow: 0 14px 38px rgba(74,148,85,.13); }
+    .obj-card:hover::before { transform: scale(1.4); }
+    .obj-card:nth-child(even) { border-left-color: var(--terra-media); }
+    .obj-card:nth-child(3n) { border-left-color: var(--verde-folha); }
+
+    .obj-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(74,148,85,.15);
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+
+    .obj-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--verde-escuro);
+      margin-bottom: .7rem;
+    }
+
+    .obj-card p {
+      font-size: .9rem;
+      color: var(--texto-claro);
+      line-height: 1.65;
+    }
+
+    /* ── PARCEIROS ── */
+    #parceiros {
+      padding: 100px 4vw;
+      background: var(--verde-escuro);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #parceiros::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 100px solid rgba(107,184,106,.05);
+    }
+
+    #parceiros .section-label { color: var(--verde-folha); }
+    #parceiros .section-title { color: var(--creme); }
+    #parceiros .section-title em { color: var(--palha); }
+    #parceiros .section-divider { background: linear-gradient(90deg, var(--verde-folha), var(--palha)); }
+
+    .parceiros-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .parceiros-categoria {
+      margin-bottom: 3rem;
+    }
+
+    .cat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--verde-folha);
+      margin-bottom: 1.2rem;
+    }
+
+    .cat-label::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--verde-folha);
+    }
+
+    .parceiros-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+    }
+
+    .parceiro-tag {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(107,184,106,.25);
+      color: var(--palha);
+      padding: .55rem 1.2rem;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: background .25s, border-color .25s, color .25s;
+      cursor: default;
+    }
+
+    .parceiro-tag:hover {
+      background: rgba(107,184,106,.18);
+      border-color: var(--verde-folha);
+      color: var(--branco);
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      padding: 100px 4vw;
+      background: var(--creme);
+    }
+
+    .contato-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--branco);
+      border-radius: 20px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 8px 48px rgba(26,61,31,.08);
+      border: 1px solid rgba(74,148,85,.1);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--verde-escuro);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--creme);
+      border: 2px solid rgba(74,148,85,.2);
+      border-radius: 10px;
+      padding: .85rem 1.1rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: .95rem;
+      color: var(--texto);
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--verde-claro);
+      box-shadow: 0 0 0 4px rgba(74,148,85,.12);
+      background: var(--branco);
+    }
+
+    .form-group textarea { min-height: 130px; }
+
+    .form-group select { appearance: none; cursor: pointer; }
+
+    .form-submit {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-enviar {
+      background: linear-gradient(135deg, var(--verde-medio), var(--verde-folha));
+      color: var(--branco);
+      border: none;
+      padding: .95rem 2.5rem;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .04em;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 6px 24px rgba(46,107,53,.35);
+    }
+
+    .btn-enviar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(46,107,53,.45);
+    }
+
+    .form-success {
+      display: none;
+      align-items: center;
+      gap: .5rem;
+      color: var(--verde-medio);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .form-success.visible { display: flex; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--verde-escuro);
+      padding: 3rem 4vw;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--palha);
+      margin-bottom: .5rem;
+    }
+
+    .footer-logo span { color: var(--verde-folha); }
+
+    .footer-tagline {
+      font-size: .85rem;
+      color: rgba(232,213,163,.6);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: rgba(232,213,163,.7);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--verde-folha); }
+
+    .footer-copy {
+      font-size: .78rem;
+      color: rgba(232,213,163,.35);
+    }
+
+    /* ── ANIMAÇÕES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 900px) {
+      .sobre-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .objetivos-grid { grid-template-columns: 1fr 1fr; }
+      .form-card { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--verde-escuro); padding: 1.5rem 4vw; gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .objetivos-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-stat-row { gap: 1.5rem; }
+      .sobre-visual { grid-template-columns: 1fr; }
+      .sobre-card:nth-child(2), .sobre-card:nth-child(4) { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home" class="nav-logo">Agri<span>nho</span> 2026</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#parceiros">Parceiros</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HOME / HERO -->
+  <section id="home">
+    <div class="hero-content">
+      <span class="hero-badge">Programa Agrinho 2026</span>
+      <h1 class="hero-title">
+        Agro Forte,<br/>
+        <em>Futuro Sustentável</em>
+      </h1>
+      <p class="hero-subtitle">
+        Equilíbrio entre produção e meio ambiente. O maior programa de responsabilidade social do Sistema FAEP, unindo educação, campo e sustentabilidade no Paraná.
+      </p>
+      <div>
+        <a href="#sobre" class="hero-btn">Conheça o Programa</a>
+        <a href="#contato" class="hero-secondary-btn">Fale Conosco</a>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <strong>30+</strong>
+          <span>Anos de história</span>
+        </div>
+        <div class="hero-stat">
+          <strong>399</strong>
+          <span>Municípios parceiros</span>
+        </div>
+        <div class="hero-stat">
+          <strong>800mil+</strong>
+          <span>Alunos participantes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE O AGRINHO -->
+  <section id="sobre">
+    <div class="sobre-grid reveal">
+      <div class="sobre-text">
+        <div class="section-header" style="text-align:left;">
+          <span class="section-label">Quem somos</span>
+          <h2 class="section-title">Sobre o <em>Agrinho</em></h2>
+          <div class="section-divider" style="margin:1rem 0 0;"></div>
+        </div>
+        <br/>
+        <p>O <strong>Programa Agrinho</strong> é o maior programa de responsabilidade social do <strong>Sistema FAEP</strong>, resultado da parceria com o Governo do Estado do Paraná, por meio de diversas Secretarias de Estado.</p>
+        <p>Desenvolvido desde 1995, o Agrinho promove a <strong>educação para a sustentabilidade</strong>, conectando alunos e professores da rede pública ao universo do campo, da cidadania e da preservação ambiental.</p>
+        <p>Em 2026, o tema <strong>"Agro Forte, Futuro Sustentável: equilíbrio entre produção e meio ambiente"</strong> reforça a importância de harmonizar o agronegócio — pilar da economia paranaense — com práticas responsáveis que garantam um planeta saudável para as gerações futuras.</p>
+        <p>O programa abrange toda a <strong>rede pública estadual e municipal</strong> do Paraná, com ações pedagógicas, concursos de redação e arte, atividades de campo e formações para educadores.</p>
+      </div>
+      <div class="sobre-visual">
+        <div class="sobre-card">
+          <span class="icon">🌱</span>
+          <h4>Educação Ambiental</h4>
+          <p>Conteúdos integrados ao currículo escolar sobre meio ambiente e sustentabilidade.</p>
+        </div>
+        <div class="sobre-card">
+          <span class="icon">🚜</span>
+          <h4>Agronegócio</h4>
+          <p>Aproximando os alunos da realidade do campo e da produção responsável.</p>
+        </div>
+        <div class="sobre-card">
+          <span class="icon">🤝</span>
+          <h4>Cidadania</h4>
+          <p>Valores como respeito, cooperação e responsabilidade social no dia a dia escolar.</p>
+        </div>
+        <div class="sobre-card">
+          <span class="icon">🏆</span>
+          <h4>Premiações</h4>
+          <p>Concursos de redação e arte que valorizam o talento e a criatividade dos estudantes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJETIVOS -->
+  <section id="objetivos">
+    <div class="objetivos-wrapper">
+      <div class="section-header reveal">
+        <span class="section-label">Nossas metas</span>
+        <h2 class="section-title">Objetivos do <em>Programa</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="objetivos-grid">
+        <div class="obj-card reveal">
+          <div class="obj-number">01</div>
+          <h3>Educação para a Sustentabilidade</h3>
+          <p>Desenvolver a consciência ambiental dos estudantes paranaenses, integrando práticas sustentáveis ao cotidiano escolar e familiar.</p>
+        </div>
+        <div class="obj-card reveal">
+          <div class="obj-number">02</div>
+          <h3>Valorização do Agronegócio</h3>
+          <p>Promover o reconhecimento da importância do setor agrícola para a economia e para a segurança alimentar do Brasil e do mundo.</p>
+        </div>
+        <div class="obj-card reveal">
+          <div class="obj-number">03</div>
+          <h3>Equilíbrio Produtivo</h3>
+          <p>Estimular práticas agrícolas que conciliem alta produtividade com a preservação dos recursos naturais, solo, água e biodiversidade.</p>
+        </div>
+        <div class="obj-card reveal">
+          <div class="obj-number">04</div>
+          <h3>Formação de Educadores</h3>
+          <p>Capacitar professores com metodologias inovadoras e material didático atualizado para multiplicar o conhecimento em sala de aula.</p>
+        </div>
+        <div class="obj-card reveal">
+          <div class="obj-number">05</div>
+          <h3>Integração Campo–Cidade</h3>
+          <p>Fortalecer os laços entre o ambiente rural e urbano, destacando a interdependência entre produção alimentar e qualidade de vida nas cidades.</p>
+        </div>
+        <div class="obj-card reveal">
+          <div class="obj-number">06</div>
+          <h3>Inclusão e Cidadania</h3>
+          <p>Garantir que estudantes de toda a rede pública, independentemente de sua localização, tenham acesso igualitário ao programa e às suas premiações.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section id="parceiros">
+    <div class="parceiros-wrapper">
+      <div class="section-header reveal">
+        <span class="section-label">Quem faz acontecer</span>
+        <h2 class="section-title">Nossos <em>Parceiros</em></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="parceiros-categoria reveal">
+        <div class="cat-label">Governo do Estado</div>
+        <div class="parceiros-grid">
+          <span class="parceiro-tag">FAEP — Federação da Agricultura do Paraná</span>
+          <span class="parceiro-tag">Secretaria de Estado da Educação e do Esporte</span>
+          <span class="parceiro-tag">Secretaria da Agricultura e do Abastecimento</span>
+          <span class="parceiro-tag">Secretaria da Justiça, Família e Trabalho</span>
+          <span class="parceiro-tag">Secretaria do Desenvolvimento Sustentável e do Turismo</span>
+          <span class="parceiro-tag">Governo do Estado do Paraná</span>
+        </div>
+      </div>
+
+      <div class="parceiros-categoria reveal">
+        <div class="cat-label">Sistema FAEP / SENAR</div>
+        <div class="parceiros-grid">
+          <span class="parceiro-tag">SENAR–PR</span>
+          <span class="parceiro-tag">Sindicatos Rurais do Paraná</span>
+          <span class="parceiro-tag">Cooperativas Agropecuárias</span>
+          <span class="parceiro-tag">Sistema OCB/PR</span>
+        </div>
+      </div>
+
+      <div class="parceiros-categoria reveal">
+        <div class="cat-label">Municípios e Instituições</div>
+        <div class="parceiros-grid">
+          <span class="parceiro-tag">Prefeituras Municipais do Paraná</span>
+          <span class="parceiro-tag">Secretarias Municipais de Educação</span>
+          <span class="parceiro-tag">IAPAR / EMATER</span>
+          <span class="parceiro-tag">Instituições de Ensino Superior</span>
+          <span class="parceiro-tag">Empresas Privadas Apoiadoras</span>
+          <span class="parceiro-tag">ONGs e Entidades Sociais</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="contato-wrapper">
+      <div class="section-header reveal">
+        <span class="section-label">Fale conosco</span>
+        <h2 class="section-title">Entre em <em>Contato</em></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="contatoForm" onsubmit="enviarFormulario(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(41) 99999-9999" />
+            </div>
+            <div class="form-group">
+              <label for="tipo">Você é</label>
+              <select id="tipo" name="tipo" required>
+                <option value="" disabled selected>Selecione…</option>
+                <option value="professor">Professor(a)</option>
+                <option value="aluno">Estudante</option>
+                <option value="escola">Coordenador(a) Escolar</option>
+                <option value="prefeitura">Representante Municipal</option>
+                <option value="empresa">Empresa / Instituição</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="municipio">Município</label>
+              <input type="text" id="municipio" name="municipio" placeholder="Sua cidade – PR" />
+            </div>
+            <div class="form-group">
+              <label for="assunto">Assunto</label>
+              <input type="text" id="assunto" name="assunto" placeholder="Sobre o que você quer falar?" required />
+            </div>
+            <div class="form-group full">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui…" required></textarea>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+            <div class="form-success" id="formSuccess">
+              ✅ Mensagem enviada com sucesso! Obrigado pelo contato.
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Agri<span>nho</span> 2026</div>
+    <p class="footer-tagline">Agro Forte, Futuro Sustentável: equilíbrio entre produção e meio ambiente</p>
+    <ul class="footer-links">
+      <li><a href="#home">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#parceiros">Parceiros</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Programa Agrinho — Sistema FAEP | Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Menu hamburguer
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Formulário
+    function enviarFormulario(e) {
+      e.preventDefault();
+      const btn = document.querySelector('.btn-enviar');
+      const success = document.getElementById('formSuccess');
+
+      btn.textContent = 'Enviando…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.style.display = 'none';
+        success.classList.add('visible');
+        document.getElementById('contatoForm').reset();
+        setTimeout(() => {
+          btn.style.display = '';
+          btn.textContent = 'Enviar Mensagem';
+          btn.disabled = false;
+          success.classList.remove('visible');
+        }, 4000);
+      }, 1200);
+    }
+
+    // Fechar menu ao clicar num link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
